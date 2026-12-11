@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>হোসেন আলী পল্টি এন্ড ফিস ফিড - দৈনিক মুরগীর বাজার দর</title>
+    <title>হোসেন আলী পল্টি এন্ড ফিস ফিড - ৬৪ জেলার বাজার দর</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -11,32 +11,30 @@
         .card-hover:hover { transform: translateY(-2px); transition: all 0.2s ease; }
     </style>
 </head>
-<body class="text-gray-800 pb-20">
+<body class="text-gray-800 pb-24">
 
     <!-- Header -->
     <header class="bg-gradient-to-r from-emerald-800 to-green-700 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-5xl mx-auto px-4 py-4">
+        <div class="max-w-5xl mx-auto px-4 py-3.5">
             <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div class="text-center sm:text-left">
-                    <div class="flex items-center justify-center sm:justify-start gap-2">
-                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">হোসেন আলী পল্টি এন্ড ফিস ফিড</h1>
-                    </div>
-                    <p class="text-emerald-100 text-sm mt-0.5 flex items-center justify-center sm:justify-start gap-2">
-                        <span>প্রতিদিনের মুরগী, বাচ্চা, ডিম ও ফিডের লাইভ বাজার দর</span>
-                        <span id="syncStatus" class="inline-flex items-center gap-1 bg-emerald-900/60 px-2 py-0.5 rounded-full text-xs text-emerald-300">
-                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> লাইভ সিঙ্ক চালু
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">হোসেন আলী পল্টি এন্ড ফিস ফিড</h1>
+                    <p class="text-emerald-100 text-xs sm:text-sm mt-0.5 flex items-center justify-center sm:justify-start gap-2">
+                        <span>সকল জেলার মুরগী, বাচ্চা, ডিম ও ফিস ফিডের লাইভ বাজার দর</span>
+                        <span id="syncStatus" class="inline-flex items-center gap-1 bg-emerald-900/60 px-2 py-0.5 rounded-full text-xs">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> লাইভ
                         </span>
                     </p>
                 </div>
-                
+
                 <!-- Official Contact Box -->
                 <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-4 py-2 flex items-center gap-3">
                     <div>
-                        <p class="text-[11px] text-emerald-100 uppercase font-semibold">যোগাযোগ / অর্ডার</p>
-                        <a id="shopPhoneDisplay" href="tel:01700000000" class="text-lg font-bold text-white hover:underline block">01700-000000</a>
+                        <p class="text-[11px] text-emerald-100 font-semibold">যোগাযোগ / অর্ডার</p>
+                        <a id="shopPhoneDisplay" href="tel:+8801760936579" class="text-base sm:text-lg font-bold text-white hover:underline">+8801760936579</a>
                     </div>
-                    <button onclick="openPhoneModal()" class="bg-amber-400 hover:bg-amber-300 text-gray-900 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow transition">
-                        নাম্বার বদলান
+                    <button onclick="openPhoneModal()" class="bg-amber-400 hover:bg-amber-300 text-gray-900 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow">
+                        নম্বর বদলান
                     </button>
                 </div>
             </div>
@@ -45,393 +43,439 @@
 
     <!-- Main Container -->
     <main class="max-w-5xl mx-auto px-4 mt-5">
-        
+
         <!-- Action & Filter Bar -->
         <div class="bg-white rounded-2xl shadow-sm p-4 mb-5 border border-gray-100">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-3">
-                <button onclick="openAddModal()" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
-                    <span class="text-xl">+</span> নতুন বাজার দর যোগ / ছবি দিন
+            <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3">
+                <button onclick="openAddModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+                    <span class="text-xl">+</span> নতুন বাজার দর / ছবি / ভিডিও দিন
                 </button>
 
-                <div class="flex flex-col sm:flex-row w-full md:w-auto gap-2">
-                    <input type="text" id="searchInput" onkeyup="renderItems()" placeholder="মুরগী বা বাজার খুঁজুন..." class="border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 w-full sm:w-56">
-                    <select id="categoryFilter" onchange="renderItems()" class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-emerald-500 bg-white">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
+                    <select id="districtFilter" onchange="renderItems()" class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-600">
+                        <option value="all">সকল জেলা (৬৪ জেলা)</option>
+                    </select>
+
+                    <select id="categoryFilter" onchange="renderItems()" class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-600">
                         <option value="all">সব ক্যাটাগরি</option>
                         <option value="মুরগী">সব ধরনের মুরগী</option>
-                        <option value="হাঁস ও অন্যান্য">হাঁস, কবুতর ও কোয়েল</option>
-                        <option value="বাচ্চা ও ডিম">১ দিন বয়সী বাচ্চা ও ডিম</option>
-                        <option value="ফিড">পোল্ট্রি ও ফিস ফিড</option>
+                        <option value="বাচ্চা ও ডিম">দিন বয়সী বাচ্চা ও ডিম</option>
+                        <option value="ফিস ফিড">পোল্ট্রি ও ফিস ফিড</option>
+                        <option value="মাছ ও অন্যান্য">মাছ ও অন্যান্য</option>
                     </select>
+
+                    <input type="text" id="searchInput" onkeyup="renderItems()" placeholder="পণ্য বা বাজার খুঁজুন..." class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
                 </div>
             </div>
-            <div class="mt-3 pt-2 border-t border-gray-100 flex justify-between items-center text-xs text-gray-500">
+
+            <div class="mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap justify-between items-center text-xs text-gray-500 gap-2">
                 <span id="todayDate">আজকের তারিখ লোড হচ্ছে...</span>
-                <span>যেকোনো ক্রেতা বা বিক্রেতা আজকের দর আপডেট করতে পারবেন</span>
+                <span>যেকোনো জেলার ক্রেতা-বিক্রেতা দর দিতে, কমেন্ট ও চ্যাট করতে পারবেন</span>
             </div>
         </div>
 
         <!-- Market Rate Grid -->
-        <div id="marketGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div id="marketGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Cards will load here -->
         </div>
-
     </main>
 
     <!-- Add / Update Rate Modal -->
-    <div id="rateModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl my-8">
+    <div id="addModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl my-8">
             <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <h2 id="modalTitle" class="text-xl font-bold text-gray-800">বাজার দর আপডেট করুন</h2>
-                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-2xl font-bold">&times;</button>
+                <h2 class="text-xl font-bold text-emerald-800">নতুন বাজার দর পোস্ট করুন</h2>
+                <button onclick="closeAddModal()" class="text-gray-500 hover:text-red-500 text-2xl font-bold">&times;</button>
             </div>
-            
-            <form id="rateForm" onsubmit="saveMarketRate(event)" class="space-y-3">
-                <input type="hidden" id="editDocId">
-                
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">পণ্যের নাম *</label>
-                    <input type="text" id="itemName" required placeholder="যেমন: ব্রয়লার মুরগী, সোনালী মুরগী..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-emerald-600">
-                </div>
 
-                <div class="grid grid-cols-2 gap-3">
+            <form id="rateForm" onsubmit="saveMarketRate(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">ক্যাটাগরি</label>
-                        <select id="itemCategory" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 bg-white">
-                            <option value="মুরগী">মুরগী</option>
-                            <option value="হাঁস ও অন্যান্য">হাঁস ও অন্যান্য</option>
-                            <option value="বাচ্চা ও ডিম">বাচ্চা ও ডিম</option>
-                            <option value="ফিড">ফিড</option>
-                        </select>
+                        <label class="block text-xs font-bold mb-1">আপনার নাম *</label>
+                        <input type="text" id="sellerName" required placeholder="যেমন: মো: শাকিব" class="w-full border rounded-xl px-3 py-2 text-sm">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">একক (Unit)</label>
-                        <select id="itemUnit" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 bg-white">
+                        <label class="block text-xs font-bold mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" id="sellerPhone" required placeholder="017XXXXXXXX" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">জেলা সিলেক্ট করুন *</label>
+                        <select id="itemDistrict" required class="w-full border rounded-xl px-3 py-2 text-sm bg-white"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">ক্যাটাগরি *</label>
+                        <select id="itemCategory" required class="w-full border rounded-xl px-3 py-2 text-sm bg-white">
+                            <option value="মুরগী">মুরগী</option>
+                            <option value="বাচ্চা ও ডিম">বাচ্চা ও ডিম</option>
+                            <option value="ফিস ফিড">পোল্ট্রি ও ফিস ফিড</option>
+                            <option value="মাছ ও অন্যান্য">মাছ ও অন্যান্য</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">পণ্যের নাম *</label>
+                        <input type="text" id="itemName" required placeholder="যেমন: ব্রয়লার / ফিস ফিড" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">বাজারের নাম</label>
+                        <input type="text" id="marketLocation" placeholder="যেমন: নরসিংদী সদর" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">আজকের দর (টাকা) *</label>
+                        <input type="number" id="itemPrice" required placeholder="যেমন: ১৮৫" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">একক *</label>
+                        <select id="itemUnit" class="w-full border rounded-xl px-3 py-2 text-sm bg-white">
                             <option value="প্রতি কেজি">প্রতি কেজি</option>
                             <option value="প্রতি পিস">প্রতি পিস</option>
+                            <option value="প্রতি বস্তা (৫০ কেজি)">প্রতি বস্তা (৫০ কেজি)</option>
                             <option value="প্রতি হালি (৪টি)">প্রতি হালি (৪টি)</option>
                             <option value="প্রতি ১০০ পিস">প্রতি ১০০ পিস</option>
-                            <option value="প্রতি বস্তা (৫০ কেজি)">প্রতি বস্তা (৫০ কেজি)</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">আজকের দাম (৳) *</label>
-                        <input type="number" id="todayPrice" required placeholder="যেমন: 185" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 font-bold text-emerald-700">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">আগের দাম (৳)</label>
-                        <input type="number" id="prevPrice" placeholder="যেমন: 180" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-gray-600">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">বাজার / এলাকার নাম</label>
-                        <input type="text" id="marketLocation" placeholder="যেমন: নরসিংদী বাজার" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">যোগাযোগের নাম্বার</label>
-                        <input type="tel" id="sellerPhone" placeholder="017XXXXXXXX" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5">
-                    </div>
-                </div>
-
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">পণ্যের ছবি দিন (ঐচ্ছিক)</label>
-                    <input type="file" id="itemImageInput" accept="image/*" onchange="previewImage(event)" class="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
-                    <img id="imagePreview" class="hidden mt-2 h-28 w-full object-cover rounded-xl border" />
+                    <label class="block text-xs font-bold mb-1">পণ্যের ছবি অথবা ছোট ভিডিও দিন (ঐচ্ছিক)</label>
+                    <input type="file" id="itemMedia" accept="image/*,video/*" onchange="previewMedia(event)" class="w-full border rounded-xl px-3 py-2 text-xs">
+                    <p class="text-[11px] text-gray-500 mt-1">ছবি বা ৫-১০ সেকেন্ডের ছোট ভিডিও দিতে পারবেন</p>
+                    <div id="mediaPreviewBox" class="mt-2 hidden"></div>
                 </div>
 
-                <div class="pt-3 flex gap-2">
-                    <button type="button" onclick="closeModal()" class="w-1/3 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2.5 rounded-xl">বাতিল</button>
-                    <button type="submit" id="saveBtn" class="w-2/3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl shadow">পাবলিশ করুন</button>
+                <button type="submit" id="saveBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow mt-2">
+                    বাজার দর প্রকাশ করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Direct Buyer-Seller Chat Modal -->
+    <div id="chatModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl flex flex-col h-[80vh]">
+            <div class="bg-emerald-700 text-white p-4 rounded-t-2xl flex justify-between items-center">
+                <div>
+                    <h3 id="chatTitle" class="font-bold text-base">ক্রেতা-বিক্রেতা চ্যাট</h3>
+                    <p id="chatSubtitle" class="text-xs text-emerald-100">সরাসরি কথা বলুন</p>
+                </div>
+                <button onclick="closeChatModal()" class="text-white hover:text-amber-300 text-2xl font-bold">&times;</button>
+            </div>
+
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-2.5 bg-gray-50">
+                <!-- Messages load here -->
+            </div>
+
+            <form onsubmit="sendChatMessage(event)" class="p-3 border-t bg-white rounded-b-2xl flex flex-col gap-2">
+                <input type="text" id="chatSenderName" required placeholder="আপনার নাম লিখুন..." class="border rounded-lg px-3 py-1.5 text-xs">
+                <div class="flex gap-2">
+                    <input type="text" id="chatInput" required placeholder="মেসেজ লিখুন..." class="flex-1 border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600">
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm">পাঠান</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Shop Phone Update Modal -->
+    <!-- Phone Change Modal -->
     <div id="phoneModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
-            <h3 class="text-lg font-bold text-gray-800 mb-2">দোকানের যোগাযোগ নাম্বার পরিবর্তন</h3>
-            <p class="text-xs text-gray-500 mb-3">এখানে নাম্বার সেট করলে সবার মোবাইলে এই নাম্বারটি দেখাবে।</p>
-            <input type="tel" id="newShopPhone" placeholder="যেমন: 01712-345678" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 mb-4 font-bold">
-            <div class="flex gap-2">
-                <button onclick="closePhoneModal()" class="w-1/2 bg-gray-200 py-2 rounded-xl font-semibold">বন্ধ করুন</button>
-                <button onclick="saveShopPhone()" class="w-1/2 bg-emerald-600 text-white py-2 rounded-xl font-bold">সেভ করুন</button>
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+            <h3 class="text-lg font-bold text-emerald-800 mb-3">অফিসিয়াল নম্বর পরিবর্তন</h3>
+            <input type="tel" id="newShopPhone" value="+8801760936579" class="w-full border rounded-xl px-3 py-2.5 mb-3 text-sm">
+            <div class="flex justify-end gap-2">
+                <button onclick="closePhoneModal()" class="px-4 py-2 rounded-xl bg-gray-200 text-sm font-semibold">বাতিল</button>
+                <button onclick="updateShopPhone()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">সেভ করুন</button>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 mt-12 py-8 px-4 text-center">
-        <h3 class="text-xl font-bold text-white">হোসেন আলী পল্টি এন্ড ফিস ফিড</h3>
-        <p class="text-sm text-gray-400 mt-1">সকল প্রকার পোল্ট্রি মুরগী, বাচ্চা এবং মানসম্মত পোল্ট্রি ও ফিস ফিডের বিশ্বস্ত প্রতিষ্ঠান</p>
-        <p class="mt-3 text-emerald-400 font-bold text-lg">জরুরি যোগাযোগ: <span id="footerPhone">01700-000000</span></p>
-    </footer>
-
-    <!-- Firebase Live Script -->
+    <!-- Firebase SDK -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, doc, setDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // আপনার Firebase কনফিগারেশন যুক্ত করা হয়েছে
+        // এখানে আপনার Firebase Config বসান
         const firebaseConfig = {
-            apiKey: "AIzaSyDy-g6syxqEVyVGQiSKJcHRaWYf-UZr0B8",
-            authDomain: "hossain-ali-poultry.firebaseapp.com",
-            projectId: "hossain-ali-poultry",
-            storageBucket: "hossain-ali-poultry.firebasestorage.app",
-            messagingSenderId: "690779007206",
-            appId: "1:690779007206:web:e485e1b8a3273ccbaeb327",
-            measurementId: "G-D5KY3CVR8C"
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const ratesCol = collection(db, "poultry_rates");
-        const settingsDoc = doc(db, "settings", "shop_info");
-
-        let allItems = [];
-        let uploadedBase64Image = "";
-        let defaultShopPhone = "01700-000000";
-
-        // প্রাথমিক সব ধরনের মুরগী ও ফিডের তালিকা
-        const initialItems = [
-            { id: "broiler", name: "ব্রয়লার মুরগী (সাদা)", category: "মুরগী", unit: "প্রতি কেজি", price: 185, prevPrice: 180, location: "পাইকারি বাজার", phone: "", image: "" },
-            { id: "sonali", name: "সোনালী মুরগী (অরিজিনাল)", category: "মুরগী", unit: "প্রতি কেজি", price: 290, prevPrice: 300, location: "পাইকারি বাজার", phone: "", image: "" },
-            { id: "sonali_hybrid", name: "সোনালী হাইব্রিড মুরগী", category: "মুরগী", unit: "প্রতি কেজি", price: 265, prevPrice: 265, location: "পাইকারি বাজার", phone: "", image: "" },
-            { id: "deshi", name: "দেশি মুরগী (খাঁটি)", category: "মুরগী", unit: "প্রতি কেজি", price: 540, prevPrice: 530, location: "স্থানীয় বাজার", phone: "", image: "" },
-            { id: "layer_red", name: "লাল লেয়ার মুরগী (ডিম পাড়া)", category: "মুরগী", unit: "প্রতি কেজি", price: 275, prevPrice: 280, location: "খামার দর", phone: "", image: "" },
-            { id: "layer_white", name: "সাদা লেয়ার মুরগী", category: "মুরগী", unit: "প্রতি কেজি", price: 245, prevPrice: 240, location: "খামার দর", phone: "", image: "" },
-            { id: "cock", name: "কক মুরগী (সাদা)", category: "মুরগী", unit: "প্রতি কেজি", price: 230, prevPrice: 235, location: "পাইকারি বাজার", phone: "", image: "" },
-            { id: "pakistani", name: "পাকিস্তানি মুরগী", category: "মুরগী", unit: "প্রতি কেজি", price: 310, prevPrice: 310, location: "স্থানীয় বাজার", phone: "", image: "" },
-            { id: "parent_stock", name: "প্যারেন্ট স্টক / ব্রিডার মুরগী", category: "মুরগী", unit: "প্রতি কেজি", price: 260, prevPrice: 255, location: "খামার দর", phone: "", image: "" },
-            { id: "pati_hash", name: "পাতিহাঁস (দেশি)", category: "হাঁস ও অন্যান্য", unit: "প্রতি কেজি", price: 380, prevPrice: 370, location: "স্থানীয় বাজার", phone: "", image: "" },
-            { id: "raj_hash", name: "রাজহাঁস", category: "হাঁস ও অন্যান্য", unit: "প্রতি কেজি", price: 450, prevPrice: 450, location: "স্থানীয় বাজার", phone: "", image: "" },
-            { id: "china_hash", name: "চিনা হাঁস (মাস্কোভি)", category: "হাঁস ও অন্যান্য", unit: "প্রতি কেজি", price: 420, prevPrice: 410, location: "স্থানীয় বাজার", phone: "", image: "" },
-            { id: "kobutor", name: "কবুতর (বাচ্চা / জোড়া)", category: "হাঁস ও অন্যান্য", unit: "প্রতি পিস", price: 160, prevPrice: 160, location: "স্থানীয় বাজার", phone: "", image: "" },
-            { id: "quail", name: "কোয়েল পাখি (বড়)", category: "হাঁস ও অন্যান্য", unit: "প্রতি পিস", price: 65, prevPrice: 60, location: "খামার দর", phone: "", image: "" },
-            { id: "broiler_chick", name: "ব্রয়লার বাচ্চা (১ দিন বয়সী)", category: "বাচ্চা ও ডিম", unit: "প্রতি পিস", price: 48, prevPrice: 52, location: "হ্যাচারি দর", phone: "", image: "" },
-            { id: "sonali_chick", name: "সোনালী বাচ্চা (১ দিন বয়সী)", category: "বাচ্চা ও ডিম", unit: "প্রতি পিস", price: 32, prevPrice: 30, location: "হ্যাচারি দর", phone: "", image: "" },
-            { id: "egg_farm", name: "ফার্মের মুরগীর ডিম (লাল)", category: "বাচ্চা ও ডিম", unit: "প্রতি হালি (৪টি)", price: 46, prevPrice: 48, location: "পাইকারি বাজার", phone: "", image: "" },
-            { id: "poultry_feed", name: "ব্রয়লার ও লেয়ার স্টার্টার ফিড", category: "ফিড", unit: "প্রতি বস্তা (৫০ কেজি)", price: 3250, prevPrice: 3250, location: "হোসেন আলী ফিড", phone: "", image: "" },
-            { id: "fish_feed", name: "ভাসমান ফিস ফিড (মাছের খাবার)", category: "ফিড", unit: "প্রতি বস্তা (৫০ কেজি)", price: 2950, prevPrice: 2900, location: "হোসেন আলী ফিড", phone: "", image: "" }
+        const districts = [
+            "নরসিংদী", "ঢাকা", "গাজীপুর", "নারায়ণগঞ্জ", "কিশোরগঞ্জ", "টাঙ্গাইল", "মানিকগঞ্জ", "মুন্সীগঞ্জ", "ফরিদপুর", "গোপালগঞ্জ", "মাদারীপুর", "রাজবাড়ী", "শরীয়তপুর",
+            "চট্টগ্রাম", "কুমিল্লা", "ব্রাহ্মণবাড়িয়া", "চাঁদপুর", "নোয়াখালী", "ফেনী", "লক্ষ্মীপুর", "কক্সবাজার", "রাঙ্গামাটি", "খাগড়াছড়ি", "বান্দরবান",
+            "সিলেট", "মৌলভীবাজার", "হবিগঞ্জ", "সুনামগঞ্জ",
+            "রাজশাহী", "বগুড়া", "পাবনা", "সিরাজগঞ্জ", "নাটোর", "নওগাঁ", "চাঁপাইনবাবগঞ্জ", "জয়পুরহাট",
+            "খুলনা", "যশোর", "সাতক্ষীরা", "বাগেরহাট", "কুষ্টিয়া", "ঝিনাইদহ", "চুয়াডাঙ্গা", "মেহেরপুর", "মাগুরা", "নড়াইল",
+            "বরিশাল", "পটুয়াখালী", "ভোলা", "পিরোজপুর", "বরগুনা", "ঝালকাঠি",
+            "রংপুর", "দিনাজপুর", "গাইবান্ধা", "কুড়িগ্রাম", "লালমনিরহাট", "নীলফামারী", "পঞ্চগড়", "ঠাকুরগাঁও",
+            "ময়মনসিংহ", "জামালপুর", "নেত্রকোণা", "শেরপুর"
         ];
 
-        // তারিখ দেখানো
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('todayDate').innerText = "তারিখ: " + new Date().toLocaleDateString('bn-BD', options);
+        // Populate District Dropdowns
+        const districtFilter = document.getElementById('districtFilter');
+        const itemDistrict = document.getElementById('itemDistrict');
+        districts.forEach(d => {
+            districtFilter.innerHTML += `<option value="${d}">${d}</option>`;
+            itemDistrict.innerHTML += `<option value="${d}">${d}</option>`;
+        });
 
-        // প্রথমবার ডেটাবেস খালি থাকলে প্রাথমিক তালিকা সেভ করা
-        async function seedInitialData() {
-            try {
-                const snap = await getDocs(ratesCol);
-                if (snap.empty) {
-                    for (const item of initialItems) {
-                        await setDoc(doc(ratesCol, item.id), { ...item, updatedAt: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) });
-                    }
-                }
-            } catch (e) {
-                console.error("Database check error:", e);
-                allItems = initialItems;
-                window.renderItems();
+        // Date display
+        document.getElementById('todayDate').innerText = "আজ: " + new Date().toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        let db = null;
+        let allRates = [];
+        let activeChatPostId = null;
+        let selectedMediaData = "";
+        let selectedMediaType = "";
+
+        try {
+            if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                listenToRates();
+            } else {
+                loadDemoData();
             }
+        } catch (e) {
+            console.error(e);
+            loadDemoData();
         }
 
-        // লাইভ ডেটাবেস লিসেনার (সবার ফোনে সাথে সাথে আপডেট হবে)
-        onSnapshot(ratesCol, (snapshot) => {
-            if (!snapshot.empty) {
-                allItems = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                window.renderItems();
-            }
-        });
+        function loadDemoData() {
+            allRates = [
+                {
+                    id: "demo1",
+                    district: "নরসিংদী",
+                    category: "মুরগী",
+                    name: "ব্রয়লার মুরগী (সাদা)",
+                    market: "নরসিংদী সদর বাজার",
+                    price: 185,
+                    unit: "প্রতি কেজি",
+                    sellerName: "হোসেন আলী পল্টি",
+                    sellerPhone: "+8801760936579",
+                    mediaUrl: "",
+                    mediaType: "",
+                    comments: [{ user: "রহিম মিয়া", text: "আজকে পাইকারি দর কত চলছে?" }],
+                    chats: [{ sender: "হোসেন আলী পল্টি", text: "আসসালামু আলাইকুম, অর্ডার বা দরের জন্য মেসেজ দিন।" }]
+                }
+            ];
+            renderItems();
+        }
 
-        // দোকানের নাম্বার লাইভ লিসেনার
-        onSnapshot(settingsDoc, (docSnap) => {
-            if (docSnap.exists() && docSnap.data().phone) {
-                defaultShopPhone = docSnap.data().phone;
-                document.getElementById('shopPhoneDisplay').innerText = defaultShopPhone;
-                document.getElementById('shopPhoneDisplay').href = "tel:" + defaultShopPhone.replace(/[^0-9+]/g, '');
-                document.getElementById('footerPhone').innerText = defaultShopPhone;
-                window.renderItems();
-            }
-        });
+        function listenToRates() {
+            const q = query(collection(db, "poultry_rates"), orderBy("createdAt", "desc"));
+            onSnapshot(q, (snapshot) => {
+                allRates = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderItems();
+                if (activeChatPostId) renderChatMessages();
+            });
+        }
 
-        seedInitialData();
-
-        // কার্ড রেন্ডার ফাংশন
         window.renderItems = function() {
-            const grid = document.getElementById('marketGrid');
-            const search = document.getElementById('searchInput').value.toLowerCase();
+            const dist = document.getElementById('districtFilter').value;
             const cat = document.getElementById('categoryFilter').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('marketGrid');
 
-            const filtered = allItems.filter(item => {
-                const matchName = item.name.toLowerCase().includes(search) || (item.location && item.location.toLowerCase().includes(search));
-                const matchCat = cat === 'all' || item.category === cat;
-                return matchName && matchCat;
+            const filtered = allRates.filter(item => {
+                const matchDist = dist === "all" || item.district === dist;
+                const matchCat = cat === "all" || item.category === cat;
+                const matchSearch = (item.name || "").toLowerCase().includes(search) || (item.market || "").toLowerCase().includes(search) || (item.district || "").toLowerCase().includes(search);
+                return matchDist && matchCat && matchSearch;
             });
 
-            grid.innerHTML = filtered.map(item => {
-                const diff = item.price - (item.prevPrice || item.price);
-                let badge = `<span class="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full">অপরিবর্তিত (৳০)</span>`;
-                if (diff > 0) {
-                    badge = `<span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full">▲ ৳${diff} বেড়েছে</span>`;
-                } else if (diff < 0) {
-                    badge = `<span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">▼ ৳${Math.abs(diff)} কমেছে</span>`;
-                }
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-gray-500">এই জেলা বা ক্যাটাগরিতে এখনো কোনো দর দেওয়া হয়নি। উপরে "+ নতুন বাজার দর" বাটনে ক্লিক করে প্রথম দর দিন!</div>`;
+                return;
+            }
 
-                const contactNum = item.phone && item.phone.trim() !== "" ? item.phone : defaultShopPhone;
-                const imgHtml = item.image 
-                    ? `<img src="${item.image}" alt="${item.name}" class="w-full h-40 object-cover rounded-xl mb-3 border border-gray-100">`
-                    : `<div class="w-full h-24 bg-gradient-to-br from-emerald-50 to-green-100 rounded-xl mb-3 flex items-center justify-center text-emerald-700 font-bold text-lg border border-emerald-100">🐔 ${item.category}</div>`;
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden card-hover flex flex-col">
+                    ${item.mediaUrl ? (
+                        item.mediaType === 'video'
+                        ? `<video src="${item.mediaUrl}" controls class="w-full h-52 object-cover bg-black"></video>`
+                        : `<img src="${item.mediaUrl}" alt="${item.name}" class="w-full h-52 object-cover">`
+                    ) : ''}
 
-                return `
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 card-hover flex flex-col justify-between">
-                    <div>
-                        ${imgHtml}
-                        <div class="flex justify-between items-start gap-2">
-                            <h3 class="font-bold text-lg text-gray-900 leading-snug">${item.name}</h3>
-                            ${badge}
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">📍 ${item.district || 'বাংলাদেশ'}</span>
+                                    <span class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full ml-1">${item.category}</span>
+                                    <h3 class="text-lg font-bold text-gray-900 mt-1.5">${item.name}</h3>
+                                    <p class="text-xs text-gray-500">বাজার: ${item.market || 'উল্লেখ নেই'} • পোস্টদাতা: ${item.sellerName || 'বিক্রেতা'}</p>
+                                </div>
+                                <div class="text-right bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+                                    <p class="text-xl font-extrabold text-emerald-700">৳ ${item.price}</p>
+                                    <p class="text-[11px] text-gray-600">${item.unit}</p>
+                                </div>
+                            </div>
+
+                            <!-- Call & Chat Buttons -->
+                            <div class="grid grid-cols-2 gap-2 mt-3">
+                                <a href="tel:${item.sellerPhone || '+8801760936579'}" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2 rounded-xl text-xs text-center">
+                                    📞 কল: ${item.sellerPhone || '+8801760936579'}
+                                </a>
+                                <button onclick="openChatModal('${item.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs">
+                                    💬 বিক্রেতার সাথে চ্যাট (${(item.chats || []).length})
+                                </button>
+                            </div>
                         </div>
-                        <p class="text-xs text-gray-500 mt-1">📍 ${item.location || 'বাজার দর'} • 🕒 ${item.updatedAt || 'আজ'}</p>
-                        
-                        <div class="mt-3 bg-gray-50 rounded-xl p-3 flex justify-between items-center">
-                            <div>
-                                <span class="text-xs text-gray-500 block">${item.unit}</span>
-                                <span class="text-2xl font-extrabold text-emerald-700">৳ ${item.price}</span>
+
+                        <!-- Comments Section -->
+                        <div class="mt-4 pt-3 border-t border-gray-100">
+                            <p class="text-xs font-bold text-gray-700 mb-2">ক্রেতা ও বিক্রেতাদের কমেন্ট (${(item.comments || []).length})</p>
+                            <div class="max-h-28 overflow-y-auto space-y-1.5 mb-2">
+                                ${(item.comments || []).map(c => `
+                                    <div class="bg-gray-50 px-2.5 py-1.5 rounded-lg text-xs">
+                                        <span class="font-bold text-emerald-800">${c.user}:</span> <span>${c.text}</span>
+                                    </div>
+                                `).join('')}
                             </div>
-                            <div class="text-right">
-                                <span class="text-xs text-gray-400 block">আগের দর</span>
-                                <span class="text-sm font-semibold text-gray-600 line-through">৳ ${item.prevPrice || item.price}</span>
-                            </div>
+                            <form onsubmit="addComment(event, '${item.id}')" class="flex gap-1.5">
+                                <input type="text" id="commentUser-${item.id}" placeholder="নাম" required class="w-20 border rounded-lg px-2 py-1 text-xs">
+                                <input type="text" id="commentText-${item.id}" placeholder="কমেন্ট লিখুন..." required class="flex-1 border rounded-lg px-2 py-1 text-xs">
+                                <button type="submit" class="bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-bold">পোস্ট</button>
+                            </form>
                         </div>
                     </div>
-
-                    <div class="mt-4 pt-3 border-t border-gray-100 flex gap-2">
-                        <a href="tel:${contactNum.replace(/[^0-9+]/g, '')}" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-center text-sm font-bold py-2 rounded-xl transition">
-                            📞 কল (${contactNum})
-                        </a>
-                        <button onclick="openEditModal('${item.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold px-3 py-2 rounded-xl transition">
-                            দাম বদলান
-                        </button>
-                    </div>
-                </div>`;
-            }).join('');
+                </div>
+            `).join('');
         };
 
-        // ছবি কম্প্রেস করে Base64 করা (যাতে ফায়ারবেসে দ্রুত সেভ হয়)
-        window.previewImage = function(event) {
+        window.previewMedia = function(event) {
             const file = event.target.files[0];
             if (!file) return;
+            const previewBox = document.getElementById('mediaPreviewBox');
+            selectedMediaType = file.type.startsWith('video') ? 'video' : 'image';
+
+            if (file.size > 900000) {
+                alert("ফাইলটি বড়! দয়া করে ৯০০ KB-এর ছোট ছবি বা ৫ সেকেন্ডের ছোট ভিডিও দিন।");
+                event.target.value = "";
+                return;
+            }
+
             const reader = new FileReader();
             reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxWidth = 500;
-                    const scale = maxWidth / img.width;
-                    canvas.width = maxWidth;
-                    canvas.height = img.height * scale;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    uploadedBase64Image = canvas.toDataURL('image/jpeg', 0.7);
-                    const prev = document.getElementById('imagePreview');
-                    prev.src = uploadedBase64Image;
-                    prev.classList.remove('hidden');
-                };
-                img.src = e.target.result;
+                selectedMediaData = e.target.result;
+                previewBox.classList.remove('hidden');
+                previewBox.innerHTML = selectedMediaType === 'video'
+                    ? `<video src="${selectedMediaData}" controls class="h-32 rounded-lg"></video>`
+                    : `<img src="${selectedMediaData}" class="h-32 rounded-lg object-cover">`;
             };
             reader.readAsDataURL(file);
         };
 
-        window.openAddModal = function() {
-            document.getElementById('modalTitle').innerText = "নতুন বাজার দর ও ছবি যোগ করুন";
-            document.getElementById('rateForm').reset();
-            document.getElementById('editDocId').value = "";
-            uploadedBase64Image = "";
-            document.getElementById('imagePreview').classList.add('hidden');
-            document.getElementById('rateModal').classList.replace('hidden', 'flex');
-        };
-
-        window.openEditModal = function(id) {
-            const item = allItems.find(i => i.id === id);
-            if (!item) return;
-            document.getElementById('modalTitle').innerText = item.name + " - দর আপডেট";
-            document.getElementById('editDocId').value = item.id;
-            document.getElementById('itemName').value = item.name;
-            document.getElementById('itemCategory').value = item.category;
-            document.getElementById('itemUnit').value = item.unit;
-            document.getElementById('todayPrice').value = item.price;
-            document.getElementById('prevPrice').value = item.price;
-            document.getElementById('marketLocation').value = item.location || "";
-            document.getElementById('sellerPhone').value = item.phone || "";
-            uploadedBase64Image = item.image || "";
-            if (item.image) {
-                const prev = document.getElementById('imagePreview');
-                prev.src = item.image;
-                prev.classList.remove('hidden');
-            } else {
-                document.getElementById('imagePreview').classList.add('hidden');
-            }
-            document.getElementById('rateModal').classList.replace('hidden', 'flex');
-        };
-
-        window.closeModal = function() {
-            document.getElementById('rateModal').classList.replace('flex', 'hidden');
-        };
-
         window.saveMarketRate = async function(e) {
             e.preventDefault();
-            const btn = document.getElementById('saveBtn');
-            btn.innerText = "সেভ হচ্ছে...";
-            btn.disabled = true;
-
-            const editId = document.getElementById('editDocId').value;
-            const docId = editId || "item_" + Date.now();
-            const timeNow = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
-
-            const payload = {
-                name: document.getElementById('itemName').value,
+            const newPost = {
+                sellerName: document.getElementById('sellerName').value,
+                sellerPhone: document.getElementById('sellerPhone').value,
+                district: document.getElementById('itemDistrict').value,
                 category: document.getElementById('itemCategory').value,
+                name: document.getElementById('itemName').value,
+                market: document.getElementById('marketLocation').value,
+                price: Number(document.getElementById('itemPrice').value),
                 unit: document.getElementById('itemUnit').value,
-                price: Number(document.getElementById('todayPrice').value),
-                prevPrice: Number(document.getElementById('prevPrice').value) || Number(document.getElementById('todayPrice').value),
-                location: document.getElementById('marketLocation').value || "বাজার দর",
-                phone: document.getElementById('sellerPhone').value,
-                image: uploadedBase64Image,
-                updatedAt: timeNow
+                mediaUrl: selectedMediaData,
+                mediaType: selectedMediaType,
+                comments: [],
+                chats: [],
+                createdAt: Date.now()
             };
 
-            try {
-                await setDoc(doc(ratesCol, docId), payload);
-                closeModal();
-            } catch (err) {
-                alert("সেভ করতে সমস্যা হয়েছে! Firebase-এ Firestore Database (Test Mode) চালু আছে কিনা চেক করুন।");
-            } finally {
-                btn.innerText = "পাবলিশ করুন";
-                btn.disabled = false;
+            if (db) {
+                await addDoc(collection(db, "poultry_rates"), newPost);
+            } else {
+                newPost.id = "local_" + Date.now();
+                allRates.unshift(newPost);
+                renderItems();
+            }
+
+            document.getElementById('rateForm').reset();
+            document.getElementById('mediaPreviewBox').classList.add('hidden');
+            selectedMediaData = "";
+            closeAddModal();
+        };
+
+        window.addComment = async function(e, postId) {
+            e.preventDefault();
+            const user = document.getElementById(`commentUser-${postId}`).value;
+            const text = document.getElementById(`commentText-${postId}`).value;
+            const commentObj = { user, text, time: Date.now() };
+
+            if (db) {
+                await updateDoc(doc(db, "poultry_rates", postId), { comments: arrayUnion(commentObj) });
+            } else {
+                const post = allRates.find(p => p.id === postId);
+                if (post) { post.comments.push(commentObj); renderItems(); }
             }
         };
 
-        window.openPhoneModal = function() {
-            document.getElementById('newShopPhone').value = defaultShopPhone;
-            document.getElementById('phoneModal').classList.replace('hidden', 'flex');
+        window.openChatModal = function(postId) {
+            activeChatPostId = postId;
+            const post = allRates.find(p => p.id === postId);
+            if (!post) return;
+            document.getElementById('chatTitle').innerText = `${post.sellerName} (${post.district})`;
+            document.getElementById('chatSubtitle').innerText = `পণ্য: ${post.name} - ৳${post.price}`;
+            document.getElementById('chatModal').classList.remove('hidden');
+            document.getElementById('chatModal').classList.add('flex');
+            renderChatMessages();
         };
 
-        window.closePhoneModal = function() {
-            document.getElementById('phoneModal').classList.replace('flex', 'hidden');
-        };
+        function renderChatMessages() {
+            const post = allRates.find(p => p.id === activeChatPostId);
+            const box = document.getElementById('chatMessages');
+            if (!post) return;
+            const chats = post.chats || [];
+            box.innerHTML = chats.length === 0
+                ? `<p class="text-center text-xs text-gray-400 mt-10">এখনো কোনো কথা হয়নি। নিচে আপনার নাম ও মেসেজ লিখে চ্যাট শুরু করুন!</p>`
+                : chats.map(m => `
+                    <div class="bg-white p-2.5 rounded-xl shadow-sm border border-gray-100 text-xs">
+                        <p class="font-bold text-emerald-700">${m.sender}</p>
+                        <p class="text-gray-800 mt-0.5">${m.text}</p>
+                    </div>
+                `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
 
-        window.saveShopPhone = async function() {
-            const newPhone = document.getElementById('newShopPhone').value.trim();
-            if (!newPhone) return;
-            try {
-                await setDoc(settingsDoc, { phone: newPhone });
-                closePhoneModal();
-            } catch (err) {
-                alert("নাম্বার সেভ হয়নি। Firestore Database চালু আছে কিনা দেখুন।");
+        window.sendChatMessage = async function(e) {
+            e.preventDefault();
+            if (!activeChatPostId) return;
+            const sender = document.getElementById('chatSenderName').value;
+            const text = document.getElementById('chatInput').value;
+            const msgObj = { sender, text, time: Date.now() };
+
+            if (db) {
+                await updateDoc(doc(db, "poultry_rates", activeChatPostId), { chats: arrayUnion(msgObj) });
+            } else {
+                const post = allRates.find(p => p.id === activeChatPostId);
+                if (post) { post.chats.push(msgObj); renderChatMessages(); renderItems(); }
             }
+            document.getElementById('chatInput').value = "";
+        };
+
+        window.openAddModal = () => { document.getElementById('addModal').classList.replace('hidden', 'flex'); };
+        window.closeAddModal = () => { document.getElementById('addModal').classList.replace('flex', 'hidden'); };
+        window.closeChatModal = () => { activeChatPostId = null; document.getElementById('chatModal').classList.replace('flex', 'hidden'); };
+        window.openPhoneModal = () => { document.getElementById('phoneModal').classList.replace('hidden', 'flex'); };
+        window.closePhoneModal = () => { document.getElementById('phoneModal').classList.replace('flex', 'hidden'); };
+        window.updateShopPhone = () => {
+            const val = document.getElementById('newShopPhone').value;
+            document.getElementById('shopPhoneDisplay').innerText = val;
+            document.getElementById('shopPhoneDisplay').href = "tel:" + val;
+            closePhoneModal();
         };
     </script>
 </body>
