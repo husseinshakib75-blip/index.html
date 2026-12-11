@@ -198,16 +198,16 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // এখানে আপনার Firebase Config বসান
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_AUTH_DOMAIN",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_STORAGE_BUCKET",
-            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyDy-g6syxqEVyVGQiSKJcHRaWYf-UZr0B8",
+            authDomain: "hossain-ali-poultry.firebaseapp.com",
+            projectId: "hossain-ali-poultry",
+            storageBucket: "hossain-ali-poultry.firebasestorage.app",
+            messagingSenderId: "690779007206",
+            appId: "1:690779007206:web:e485e1b8a3273ccbaeb327",
+            measurementId: "G-D5KY3CVR8C"
         };
 
         const districts = [
@@ -221,7 +221,6 @@
             "ময়মনসিংহ", "জামালপুর", "নেত্রকোণা", "শেরপুর"
         ];
 
-        // Populate District Dropdowns
         const districtFilter = document.getElementById('districtFilter');
         const itemDistrict = document.getElementById('itemDistrict');
         districts.forEach(d => {
@@ -229,7 +228,6 @@
             itemDistrict.innerHTML += `<option value="${d}">${d}</option>`;
         });
 
-        // Date display
         document.getElementById('todayDate').innerText = "আজ: " + new Date().toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
         let db = null;
@@ -239,13 +237,9 @@
         let selectedMediaType = "";
 
         try {
-            if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                listenToRates();
-            } else {
-                loadDemoData();
-            }
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            listenToRates();
         } catch (e) {
             console.error(e);
             loadDemoData();
@@ -256,227 +250,3 @@
                 {
                     id: "demo1",
                     district: "নরসিংদী",
-                    category: "মুরগী",
-                    name: "ব্রয়লার মুরগী (সাদা)",
-                    market: "নরসিংদী সদর বাজার",
-                    price: 185,
-                    unit: "প্রতি কেজি",
-                    sellerName: "হোসেন আলী পল্টি",
-                    sellerPhone: "+8801760936579",
-                    mediaUrl: "",
-                    mediaType: "",
-                    comments: [{ user: "রহিম মিয়া", text: "আজকে পাইকারি দর কত চলছে?" }],
-                    chats: [{ sender: "হোসেন আলী পল্টি", text: "আসসালামু আলাইকুম, অর্ডার বা দরের জন্য মেসেজ দিন।" }]
-                }
-            ];
-            renderItems();
-        }
-
-        function listenToRates() {
-            const q = query(collection(db, "poultry_rates"), orderBy("createdAt", "desc"));
-            onSnapshot(q, (snapshot) => {
-                allRates = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                renderItems();
-                if (activeChatPostId) renderChatMessages();
-            });
-        }
-
-        window.renderItems = function() {
-            const dist = document.getElementById('districtFilter').value;
-            const cat = document.getElementById('categoryFilter').value;
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            const grid = document.getElementById('marketGrid');
-
-            const filtered = allRates.filter(item => {
-                const matchDist = dist === "all" || item.district === dist;
-                const matchCat = cat === "all" || item.category === cat;
-                const matchSearch = (item.name || "").toLowerCase().includes(search) || (item.market || "").toLowerCase().includes(search) || (item.district || "").toLowerCase().includes(search);
-                return matchDist && matchCat && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-gray-500">এই জেলা বা ক্যাটাগরিতে এখনো কোনো দর দেওয়া হয়নি। উপরে "+ নতুন বাজার দর" বাটনে ক্লিক করে প্রথম দর দিন!</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(item => `
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden card-hover flex flex-col">
-                    ${item.mediaUrl ? (
-                        item.mediaType === 'video'
-                        ? `<video src="${item.mediaUrl}" controls class="w-full h-52 object-cover bg-black"></video>`
-                        : `<img src="${item.mediaUrl}" alt="${item.name}" class="w-full h-52 object-cover">`
-                    ) : ''}
-
-                    <div class="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start gap-2">
-                                <div>
-                                    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">📍 ${item.district || 'বাংলাদেশ'}</span>
-                                    <span class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full ml-1">${item.category}</span>
-                                    <h3 class="text-lg font-bold text-gray-900 mt-1.5">${item.name}</h3>
-                                    <p class="text-xs text-gray-500">বাজার: ${item.market || 'উল্লেখ নেই'} • পোস্টদাতা: ${item.sellerName || 'বিক্রেতা'}</p>
-                                </div>
-                                <div class="text-right bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
-                                    <p class="text-xl font-extrabold text-emerald-700">৳ ${item.price}</p>
-                                    <p class="text-[11px] text-gray-600">${item.unit}</p>
-                                </div>
-                            </div>
-
-                            <!-- Call & Chat Buttons -->
-                            <div class="grid grid-cols-2 gap-2 mt-3">
-                                <a href="tel:${item.sellerPhone || '+8801760936579'}" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2 rounded-xl text-xs text-center">
-                                    📞 কল: ${item.sellerPhone || '+8801760936579'}
-                                </a>
-                                <button onclick="openChatModal('${item.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs">
-                                    💬 বিক্রেতার সাথে চ্যাট (${(item.chats || []).length})
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Comments Section -->
-                        <div class="mt-4 pt-3 border-t border-gray-100">
-                            <p class="text-xs font-bold text-gray-700 mb-2">ক্রেতা ও বিক্রেতাদের কমেন্ট (${(item.comments || []).length})</p>
-                            <div class="max-h-28 overflow-y-auto space-y-1.5 mb-2">
-                                ${(item.comments || []).map(c => `
-                                    <div class="bg-gray-50 px-2.5 py-1.5 rounded-lg text-xs">
-                                        <span class="font-bold text-emerald-800">${c.user}:</span> <span>${c.text}</span>
-                                    </div>
-                                `).join('')}
-                            </div>
-                            <form onsubmit="addComment(event, '${item.id}')" class="flex gap-1.5">
-                                <input type="text" id="commentUser-${item.id}" placeholder="নাম" required class="w-20 border rounded-lg px-2 py-1 text-xs">
-                                <input type="text" id="commentText-${item.id}" placeholder="কমেন্ট লিখুন..." required class="flex-1 border rounded-lg px-2 py-1 text-xs">
-                                <button type="submit" class="bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-bold">পোস্ট</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        };
-
-        window.previewMedia = function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const previewBox = document.getElementById('mediaPreviewBox');
-            selectedMediaType = file.type.startsWith('video') ? 'video' : 'image';
-
-            if (file.size > 900000) {
-                alert("ফাইলটি বড়! দয়া করে ৯০০ KB-এর ছোট ছবি বা ৫ সেকেন্ডের ছোট ভিডিও দিন।");
-                event.target.value = "";
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                selectedMediaData = e.target.result;
-                previewBox.classList.remove('hidden');
-                previewBox.innerHTML = selectedMediaType === 'video'
-                    ? `<video src="${selectedMediaData}" controls class="h-32 rounded-lg"></video>`
-                    : `<img src="${selectedMediaData}" class="h-32 rounded-lg object-cover">`;
-            };
-            reader.readAsDataURL(file);
-        };
-
-        window.saveMarketRate = async function(e) {
-            e.preventDefault();
-            const newPost = {
-                sellerName: document.getElementById('sellerName').value,
-                sellerPhone: document.getElementById('sellerPhone').value,
-                district: document.getElementById('itemDistrict').value,
-                category: document.getElementById('itemCategory').value,
-                name: document.getElementById('itemName').value,
-                market: document.getElementById('marketLocation').value,
-                price: Number(document.getElementById('itemPrice').value),
-                unit: document.getElementById('itemUnit').value,
-                mediaUrl: selectedMediaData,
-                mediaType: selectedMediaType,
-                comments: [],
-                chats: [],
-                createdAt: Date.now()
-            };
-
-            if (db) {
-                await addDoc(collection(db, "poultry_rates"), newPost);
-            } else {
-                newPost.id = "local_" + Date.now();
-                allRates.unshift(newPost);
-                renderItems();
-            }
-
-            document.getElementById('rateForm').reset();
-            document.getElementById('mediaPreviewBox').classList.add('hidden');
-            selectedMediaData = "";
-            closeAddModal();
-        };
-
-        window.addComment = async function(e, postId) {
-            e.preventDefault();
-            const user = document.getElementById(`commentUser-${postId}`).value;
-            const text = document.getElementById(`commentText-${postId}`).value;
-            const commentObj = { user, text, time: Date.now() };
-
-            if (db) {
-                await updateDoc(doc(db, "poultry_rates", postId), { comments: arrayUnion(commentObj) });
-            } else {
-                const post = allRates.find(p => p.id === postId);
-                if (post) { post.comments.push(commentObj); renderItems(); }
-            }
-        };
-
-        window.openChatModal = function(postId) {
-            activeChatPostId = postId;
-            const post = allRates.find(p => p.id === postId);
-            if (!post) return;
-            document.getElementById('chatTitle').innerText = `${post.sellerName} (${post.district})`;
-            document.getElementById('chatSubtitle').innerText = `পণ্য: ${post.name} - ৳${post.price}`;
-            document.getElementById('chatModal').classList.remove('hidden');
-            document.getElementById('chatModal').classList.add('flex');
-            renderChatMessages();
-        };
-
-        function renderChatMessages() {
-            const post = allRates.find(p => p.id === activeChatPostId);
-            const box = document.getElementById('chatMessages');
-            if (!post) return;
-            const chats = post.chats || [];
-            box.innerHTML = chats.length === 0
-                ? `<p class="text-center text-xs text-gray-400 mt-10">এখনো কোনো কথা হয়নি। নিচে আপনার নাম ও মেসেজ লিখে চ্যাট শুরু করুন!</p>`
-                : chats.map(m => `
-                    <div class="bg-white p-2.5 rounded-xl shadow-sm border border-gray-100 text-xs">
-                        <p class="font-bold text-emerald-700">${m.sender}</p>
-                        <p class="text-gray-800 mt-0.5">${m.text}</p>
-                    </div>
-                `).join('');
-            box.scrollTop = box.scrollHeight;
-        }
-
-        window.sendChatMessage = async function(e) {
-            e.preventDefault();
-            if (!activeChatPostId) return;
-            const sender = document.getElementById('chatSenderName').value;
-            const text = document.getElementById('chatInput').value;
-            const msgObj = { sender, text, time: Date.now() };
-
-            if (db) {
-                await updateDoc(doc(db, "poultry_rates", activeChatPostId), { chats: arrayUnion(msgObj) });
-            } else {
-                const post = allRates.find(p => p.id === activeChatPostId);
-                if (post) { post.chats.push(msgObj); renderChatMessages(); renderItems(); }
-            }
-            document.getElementById('chatInput').value = "";
-        };
-
-        window.openAddModal = () => { document.getElementById('addModal').classList.replace('hidden', 'flex'); };
-        window.closeAddModal = () => { document.getElementById('addModal').classList.replace('flex', 'hidden'); };
-        window.closeChatModal = () => { activeChatPostId = null; document.getElementById('chatModal').classList.replace('flex', 'hidden'); };
-        window.openPhoneModal = () => { document.getElementById('phoneModal').classList.replace('hidden', 'flex'); };
-        window.closePhoneModal = () => { document.getElementById('phoneModal').classList.replace('flex', 'hidden'); };
-        window.updateShopPhone = () => {
-            const val = document.getElementById('newShopPhone').value;
-            document.getElementById('shopPhoneDisplay').innerText = val;
-            document.getElementById('shopPhoneDisplay').href = "tel:" + val;
-            closePhoneModal();
-        };
-    </script>
-</body>
-</html>
